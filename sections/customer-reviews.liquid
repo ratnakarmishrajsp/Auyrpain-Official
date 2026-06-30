@@ -1,0 +1,186 @@
+{%- comment -%}
+  Animated Customer Reviews Marquee Section for Trade Theme
+{%- endcomment -%}
+
+<section class="reviews-section" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="section-heading" style="margin-bottom: 30px; text-align: center;">
+        {%- if section.settings.title != blank -%}
+          <h2 class="h1" style="margin-bottom: 10px;">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="description" style="color: #666; font-size: 1.4rem;">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="reviews-marquee">
+      <!-- Track 1 -->
+      <div class="reviews-track">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            <div class="review-card-modern" {{ block.shopify_attributes }}>
+              <div class="review-rating">
+                {%- for i in (1..block.settings.rating) -%}
+                  ★
+                {%- endfor -%}
+                {%- assign unfilled = 5 | minus: block.settings.rating -%}
+                {%- if unfilled > 0 -%}
+                  {%- for i in (1..unfilled) -%}
+                    ☆
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+              <div class="review-author">
+                {{ block.settings.author_name | escape }}
+                {%- if block.settings.verified -%}
+                  <span class="verified-badge">Verified Buyer</span>
+                {%- endif -%}
+              </div>
+              <p class="review-text">"{{ block.settings.body | escape }}"</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+        
+        <!-- Repeat reviews for seamless loop -->
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'review' -%}
+            <div class="review-card-modern" aria-hidden="true">
+              <div class="review-rating">
+                {%- for i in (1..block.settings.rating) -%}
+                  ★
+                {%- endfor -%}
+                {%- assign unfilled = 5 | minus: block.settings.rating -%}
+                {%- if unfilled > 0 -%}
+                  {%- for i in (1..unfilled) -%}
+                    ☆
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+              <div class="review-author">
+                {{ block.settings.author_name | escape }}
+                {%- if block.settings.verified -%}
+                  <span class="verified-badge">Verified Buyer</span>
+                {%- endif -%}
+              </div>
+              <p class="review-text">"{{ block.settings.body | escape }}"</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Animated Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Kya Kehte Hain Hamare Happy Customers?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "10,000+ verified buyers experienced deep joint and muscle relief."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Customer Name",
+          "default": "Rajesh Kumar"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified Buyer",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating (1-5)",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review Text",
+          "default": "Knee osteoartritis ke dard me Ayurpain se 1 hafte me aaram mil gaya! Pehle chalne me dikkat hoti thi, par ab main bina knee support ke chal sakta hu."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Animated Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Rajesh Kumar",
+            "body": "Knee osteoartritis ke dard me Ayurpain se 1 hafte me aaram mil gaya! Pehle chalne me dikkat hoti thi, par ab main bina knee support ke chal sakta hu."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Priyanka Sharma",
+            "body": "Office me ghanto baithne se cervical neck pain rehta tha. Ayurpain se massage karte hi 10 min me stiffness dur ho jati hai. Non-sticky aur natural formulation!"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Amit Patel",
+            "body": "Mera lower back pain purana hai. Bahut saari medicines khayi par temporary relief tha. Ayurpain oil ne natural aaram diya hai, highly recommended!"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Sunita Devi",
+            "body": "Mere joints me hamesha dard rehta tha thand me. Is oil se subah sham massage karke mobility bahut achhi ho gayi hai. Very helpful product!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

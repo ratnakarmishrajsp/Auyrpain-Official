@@ -1,0 +1,345 @@
+/* ==========================================================================
+   AYUPAIN Custom CRO & Animation Styles for Trade Theme
+   ========================================================================== */
+
+:root {
+  --color-primary: #B71C1C;            /* Deep Ayurvedic Red */
+  --color-secondary: #D32F2F;          /* Premium Red */
+  --color-accent: #F4C542;             /* Royal Gold */
+  --color-success: #2E7D32;            /* Success Color */
+  --color-background: #FFF8F6;          /* Warm Off White */
+  --color-background-light: #FFF1EE;    /* Section Background */
+  --color-text: #1F2937;                /* Primary Text */
+  --color-text-muted: #6B7280;          /* Secondary Text */
+  
+  --color-border: #F3D5CF;              /* Border Color */
+  --color-button-bg: linear-gradient(135deg, #D32F2F, #B71C1C);
+  --color-button-text: #FFFFFF;
+  --color-button-hover: #8E0000;
+  
+  --badge-bg: #FFE6E6;
+  --badge-text: #B71C1C;
+  
+  --card-radius: 18px;
+  --global-radius: 18px;
+  --button-radius: 18px;
+  
+  --card-shadow: 0 12px 35px rgba(183, 28, 28, 0.12);
+  --transition-premium: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Live Visitor Counter */
+.visitor-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #4B5563;
+  margin-top: 15px;
+}
+
+.visitor-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #22C55E;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+/* 2. Urgent Stock Counter & Urgency Timer */
+.cro-alert-box {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+}
+
+.stock-counter-row {
+  color: #B45309;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #F59E0B;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+.stock-progress-bar {
+  background-color: rgba(245, 158, 11, 0.15);
+  margin-top: 8px;
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.stock-progress-fill {
+  background-color: #F59E0B;
+  height: 100%;
+  transition: width 0.8s ease-in-out;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #B45309;
+}
+
+.timer-countdown {
+  display: flex;
+  gap: 4px;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.15);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* 3. Estimated Delivery Box */
+.ayupain-delivery-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(34, 197, 94, 0.05);
+  border-radius: 8px;
+  border: 1px dashed rgba(34, 197, 94, 0.3);
+  font-size: 1.3rem;
+  color: #111827;
+}
+
+.ayupain-delivery-box svg {
+  width: 24px;
+  height: 24px;
+  color: #22C55E;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* 4. Trust Badges Box */
+.trust-badges-box {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.trust-badge-mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.trust-badge-mini svg {
+  width: 18px;
+  height: 18px;
+  color: #22C55E;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* 5. Animated Customer Reviews Section */
+.reviews-section {
+  padding: 60px 0;
+  background-color: #F8FAFC;
+  overflow: hidden;
+}
+
+.reviews-marquee {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 20px;
+  padding: 20px 0;
+  position: relative;
+  width: 100%;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  animation: marquee 35s linear infinite;
+  white-space: nowrap;
+}
+
+.reviews-track:hover {
+  animation-play-state: paused;
+}
+
+.review-card-modern {
+  flex-shrink: 0;
+  width: 320px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  white-space: normal;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.review-rating {
+  color: #F59E0B;
+  margin-bottom: 8px;
+  font-size: 1.4rem;
+}
+
+.review-author {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verified-badge {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #16A34A;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.review-text {
+  font-size: 1.2rem;
+  color: #4B5563;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+/* Before/After comparison styles inside Trade template */
+.comparison-container {
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  border: 1px solid #E2E8F0;
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.comparison-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.comparison-image-before {
+  z-index: 1;
+}
+
+.comparison-image-after {
+  z-index: 2;
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.comparison-slider-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background-color: #22C55E;
+  z-index: 3;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+
+.comparison-slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background-color: #0F766E;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: ew-resize;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  user-select: none;
+}
+
+.comparison-label {
+  position: absolute;
+  top: 15px;
+  padding: 4px 10px;
+  background-color: rgba(15, 118, 110, 0.85);
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  z-index: 2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.comparison-label-before {
+  left: 15px;
+}
+
+.comparison-label-after {
+  right: 15px;
+  background-color: rgba(34, 197, 94, 0.85);
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll Entrance Animations */
+.ayupain-animate-init {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.ayupain-animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}

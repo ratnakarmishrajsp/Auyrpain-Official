@@ -1,0 +1,6 @@
+# Ignore local zip exports and temporary folders
+theme-customized.zip
+.agents/
+.gemini/
+test-unpack/
+*.log
